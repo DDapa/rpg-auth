@@ -23,8 +23,13 @@ minecraft {
     mappings channel: 'official', version: '1.18.2'
 }
 
+repositories {
+    maven { url = 'https://jitpack.io' }
+}
+
 dependencies {
     minecraft 'net.minecraftforge:forge:1.18.2-40.3.12'
+    implementation fg.deobf("com.github.DDapa:rpg-api:4196501c7435bdd7e6ce0b5ed7daaedec9410fb1")
 }
 
 tasks.withType(JavaCompile).configureEach {
