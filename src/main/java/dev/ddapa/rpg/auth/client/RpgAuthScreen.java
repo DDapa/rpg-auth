@@ -6,8 +6,6 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.TextComponent;
-import net.minecraft.network.chat.Style;
-import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 
 public final class RpgAuthScreen extends Screen {
@@ -43,8 +41,6 @@ public final class RpgAuthScreen extends Screen {
         this.passwordField = new EditBox(this.font, fieldX, top + 91, fieldWidth, 18, new TextComponent("Пароль"));
         this.passwordField.setMaxLength(128);
         this.passwordField.setSuggestion("Введите пароль");
-        this.passwordField.setFormatter((value, index) ->
-                FormattedCharSequence.forward("*".repeat(value.length()), Style.EMPTY));
         this.addRenderableWidget(this.passwordField);
 
         if (this.registration) {
@@ -52,8 +48,6 @@ public final class RpgAuthScreen extends Screen {
                     new TextComponent("Повторите пароль"));
             this.confirmPasswordField.setMaxLength(128);
             this.confirmPasswordField.setSuggestion("Повторите пароль");
-            this.confirmPasswordField.setFormatter((value, index) ->
-                    FormattedCharSequence.forward("*".repeat(value.length()), Style.EMPTY));
             this.addRenderableWidget(this.confirmPasswordField);
         }
 
