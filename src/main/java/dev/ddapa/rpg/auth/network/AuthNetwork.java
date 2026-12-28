@@ -72,10 +72,12 @@ public final class AuthNetwork {
                     AccountStore.Result result = msg.registration
                             ? AccountStore.register(player, msg.login, secret)
                             : AccountStore.login(player, msg.login, secret);
+                    // Send the authentication result first so the client closes the
+                    // login screen before the character module opens its next screen.
+                    AuthNetwork.result(player, result.success, result.message);
                     if (result.success) {
                         dev.ddapa.rpg.auth.server.AuthEvents.authorize(player);
                     }
-                    AuthNetwork.result(player, result.success, result.message);
                 } finally {
                     java.util.Arrays.fill(secret, '\0');
                 }
