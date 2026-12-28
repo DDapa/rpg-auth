@@ -83,16 +83,16 @@ public final class AccountStore {
             moveAtomically(temp, FILE);
 
             StringBuilder report = new StringBuilder();
-            report.append("RPG AUTH - REGISTERED ACCOUNTS\\n");
-            report.append("Passwords are stored as PBKDF2 hashes, never as plain text.\\n");
-            report.append("Total accounts: ").append(ACCOUNTS.size()).append("\\n\\n");
+            report.append("RPG AUTH - REGISTERED ACCOUNTS\n");
+            report.append("Passwords are stored as PBKDF2 hashes, never as plain text.\n");
+            report.append("Total accounts: ").append(ACCOUNTS.size()).append("\n\n");
             for (Map.Entry<String, Account> entry : ACCOUNTS.entrySet()) {
                 Account account = entry.getValue();
-                report.append("Minecraft name: ").append(account.minecraftName).append("\\n");
-                report.append("Minecraft UUID: ").append(entry.getKey()).append("\\n");
-                report.append("RPG login: ").append(account.login).append("\\n");
-                report.append("Password hash: ").append(account.passwordHash).append("\\n");
-                report.append("----------------------------------------\\n");
+                report.append("Minecraft name: ").append(account.minecraftName).append("\n");
+                report.append("Minecraft UUID: ").append(entry.getKey()).append("\n");
+                report.append("RPG login: ").append(account.login).append("\n");
+                report.append("Password hash: ").append(account.passwordHash).append("\n");
+                report.append("----------------------------------------\n");
             }
             Path textTemp = TEXT_FILE.resolveSibling("accounts.txt.tmp");
             Files.writeString(textTemp, report.toString(), StandardCharsets.UTF_8,
