@@ -30,8 +30,8 @@ public final class AuthEvents {
                         "dev.ddapa.rpg.characters.server.CharacterLoginHandler");
                 handler.getMethod("onAuthenticated", ServerPlayer.class).invoke(null, player);
             } catch (ReflectiveOperationException ex) {
-                player.sendSystemMessage(new net.minecraft.network.chat.TextComponent(
-                        "Не удалось запустить систему персонажей RPG. Подробности в консоли сервера."));
+                player.sendMessage(new net.minecraft.network.chat.TextComponent(
+                        "Не удалось запустить систему персонажей RPG. Подробности в консоли сервера."), player.getUUID());
                 ex.printStackTrace();
             }
         }
