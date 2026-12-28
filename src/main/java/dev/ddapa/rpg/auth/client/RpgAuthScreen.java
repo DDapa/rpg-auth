@@ -5,7 +5,9 @@ import dev.ddapa.rpg.auth.network.AuthNetwork;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextComponent;
+import net.minecraft.network.chat.Style;
+import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 
 public final class RpgAuthScreen extends Screen {
@@ -17,11 +19,11 @@ public final class RpgAuthScreen extends Screen {
     private EditBox loginField;
     private EditBox passwordField;
     private EditBox confirmPasswordField;
-    private Component status = Component.empty();
+    private TextComponent status = new TextComponent("");
     private boolean statusSuccess;
 
     public RpgAuthScreen(String minecraftName, boolean registration) {
-        super(Component.literal(registration ? "Регистрация RPG" : "Вход в RPG"));
+        super(new TextComponent(registration ? "Регистрация RPG" : "Вход в RPG"));
         this.minecraftName = minecraftName == null ? "" : minecraftName;
         this.registration = registration;
     }
@@ -33,28 +35,30 @@ public final class RpgAuthScreen extends Screen {
         int fieldX = left + 18;
         int fieldWidth = PANEL_WIDTH - 36;
 
-        this.loginField = new EditBox(this.font, fieldX, top + 55, fieldWidth, 18, Component.literal("Логин"));
+        this.loginField = new EditBox(this.font, fieldX, top + 55, fieldWidth, 18, new TextComponent("Логин"));
         this.loginField.setMaxLength(24);
         this.loginField.setSuggestion("Введите логин");
         this.addRenderableWidget(this.loginField);
 
-        this.passwordField = new EditBox(this.font, fieldX, top + 91, fieldWidth, 18, Component.literal("Пароль"));
+        this.passwordField = new EditBox(this.font, fieldX, top + 91, fieldWidth, 18, new TextComponent("Пароль"));
         this.passwordField.setMaxLength(128);
         this.passwordField.setSuggestion("Введите пароль");
-        this.passwordField.setPassword('*');
+        this.passwordField.setFormatter((index, value) ->
+                FormattedCharSequence.forward("*".repeat(value.length()), Style.EMPTY));
         this.addRenderableWidget(this.passwordField);
 
         if (this.registration) {
             this.confirmPasswordField = new EditBox(this.font, fieldX, top + 127, fieldWidth, 18,
-                    Component.literal("Повторите пароль"));
+                    new TextComponent("Повторите пароль"));
             this.confirmPasswordField.setMaxLength(128);
             this.confirmPasswordField.setSuggestion("Повторите пароль");
-            this.confirmPasswordField.setPassword('*');
+            this.confirmPasswordField.setFormatter((index, value) ->
+                    FormattedCharSequence.forward("*".repeat(value.length()), Style.EMPTY));
             this.addRenderableWidget(this.confirmPasswordField);
         }
 
         this.addRenderableWidget(new Button(left + 18, top + 158, fieldWidth, 20,
-                Component.literal(this.registration ? "Зарегистрироваться" : "Войти"),
+                new TextComponent(this.registration ? "Зарегистрироваться" : "Войти"),
                 button -> submit()));
         this.setInitialFocus(this.loginField);
     }
@@ -81,12 +85,11 @@ public final class RpgAuthScreen extends Screen {
     }
 
     public void setServerMessage(String message, boolean success) {
-        this.status = Component.literal(message);
+        this.status = new TextComponent(message);
         this.statusSuccess = success;
     }
 
     public void closeAfterSuccess() {
-        // Keep the success message visible briefly; the server remains authoritative.
         this.loginField.setEditable(false);
         this.passwordField.setEditable(false);
         if (this.confirmPasswordField != null) this.confirmPasswordField.setEditable(false);
@@ -100,7 +103,7 @@ public final class RpgAuthScreen extends Screen {
         fill(poseStack, left, top, left + PANEL_WIDTH, top + 2, 0xFF6B8EAA);
 
         drawCenteredString(poseStack, this.font, this.title, this.width / 2, top + 12, 0xFFFFFF);
-        drawCenteredString(poseStack, this.font, Component.literal("Minecraft: " + this.minecraftName),
+        drawCenteredString(poseStack, this.font, new TextComponent("Minecraft: " + this.minecraftName),
                 this.width / 2, top + 31, 0xBFCBD6);
         drawString(poseStack, this.font, "Логин", left + 18, top + 44, 0xD8D8D8);
         drawString(poseStack, this.font, "Пароль", left + 18, top + 80, 0xD8D8D8);
