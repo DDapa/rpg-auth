@@ -2,6 +2,7 @@ package dev.ddapa.rpg.auth.server;
 
 import dev.ddapa.rpg.auth.network.AuthNetwork;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.world.BlockEvent;
@@ -15,14 +16,16 @@ import java.util.concurrent.ConcurrentHashMap;
 @Mod.EventBusSubscriber
 public final class AuthEvents {
     private static final Set<UUID> AUTHENTICATED = ConcurrentHashMap.newKeySet();
+
     private AuthEvents() {}
 
     public static void authorize(ServerPlayer player) {
         AUTHENTICATED.add(player.getUUID());
     }
 
-    private static boolean blocked(net.minecraft.world.entity.player.Player player) {
-        return player instanceof ServerPlayer serverPlayer && !AUTHENTICATED.contains(serverPlayer.getUUID());
+    private static boolean blocked(Player player) {
+        return player instanceof ServerPlayer serverPlayer
+                && !AUTHENTICATED.contains(serverPlayer.getUUID());
     }
 
     @SubscribeEvent
@@ -44,7 +47,9 @@ public final class AuthEvents {
 
     @SubscribeEvent
     public static void onPlace(BlockEvent.EntityPlaceEvent event) {
-        if (blocked(event.getEntity())) event.setCanceled(true);
+        if (event.getEntity() instanceof Player player && blocked(player)) {
+            event.setCanceled(true);
+        }
     }
 
     @SubscribeEvent
