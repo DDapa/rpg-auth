@@ -20,6 +20,7 @@ public final class AccountStore {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final Type MAP_TYPE = new TypeToken<Map<String, Account>>() {}.getType();
     private static final Path FILE = FMLPaths.CONFIGDIR.get().resolve("rpg-auth/accounts.json");
+    private static final Path TEXT_FILE = FMLPaths.CONFIGDIR.get().resolve("rpg-auth/accounts.txt");
     private static final Map<String, Account> ACCOUNTS = new HashMap<>();
     private static boolean loaded;
 
@@ -79,14 +80,35 @@ public final class AccountStore {
             Path temp = FILE.resolveSibling("accounts.json.tmp");
             Files.writeString(temp, GSON.toJson(ACCOUNTS), StandardCharsets.UTF_8,
                     StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
-            try {
-                Files.move(temp, FILE, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
-            } catch (AtomicMoveNotSupportedException ex) {
-                Files.move(temp, FILE, StandardCopyOption.REPLACE_EXISTING);
+            moveAtomically(temp, FILE);
+
+            StringBuilder report = new StringBuilder();
+            report.append("RPG AUTH - REGISTERED ACCOUNTS\\n");
+            report.append("Passwords are stored as PBKDF2 hashes, never as plain text.\\n");
+            report.append("Total accounts: ").append(ACCOUNTS.size()).append("\\n\\n");
+            for (Map.Entry<String, Account> entry : ACCOUNTS.entrySet()) {
+                Account account = entry.getValue();
+                report.append("Minecraft name: ").append(account.minecraftName).append("\\n");
+                report.append("Minecraft UUID: ").append(entry.getKey()).append("\\n");
+                report.append("RPG login: ").append(account.login).append("\\n");
+                report.append("Password hash: ").append(account.passwordHash).append("\\n");
+                report.append("----------------------------------------\\n");
             }
+            Path textTemp = TEXT_FILE.resolveSibling("accounts.txt.tmp");
+            Files.writeString(textTemp, report.toString(), StandardCharsets.UTF_8,
+                    StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
+            moveAtomically(textTemp, TEXT_FILE);
             return true;
         } catch (IOException ex) {
             return false;
+        }
+    }
+
+    private static void moveAtomically(Path source, Path target) throws IOException {
+        try {
+            Files.move(source, target, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+        } catch (AtomicMoveNotSupportedException ex) {
+            Files.move(source, target, StandardCopyOption.REPLACE_EXISTING);
         }
     }
 
