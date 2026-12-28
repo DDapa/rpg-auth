@@ -1,0 +1,9 @@
+modLoader="javafml"
+loaderVersion="[40,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="rpgauth"
+version="${file.jarVersion}"
+displayName="RPG Auth"
+description='''RPG account registration and authentication module.'''
