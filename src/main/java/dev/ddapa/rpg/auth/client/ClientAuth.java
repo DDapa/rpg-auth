@@ -17,7 +17,7 @@ public final class ClientAuth {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.screen instanceof RpgAuthScreen screen) {
             screen.setServerMessage(message, success);
-            if (success) screen.closeAfterSuccess();
+            if (success) minecraft.setScreen(null);
         }
     }
 }
