@@ -72,7 +72,7 @@ public final class AuthNetwork {
                     AccountStore.Result result = msg.registration
                             ? AccountStore.register(player, msg.login, secret)
                             : AccountStore.login(player, msg.login, secret);
-                    AuthNetwork.result(player, result.success, result.message);
+                    if (result.success) dev.ddapa.rpg.auth.server.AuthEvents.authorize(player);\n                    AuthNetwork.result(player, result.success, result.message);
                 } finally {
                     java.util.Arrays.fill(secret, '\0');
                 }
