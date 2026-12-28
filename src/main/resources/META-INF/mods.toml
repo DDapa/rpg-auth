@@ -7,3 +7,24 @@ modId="rpgauth"
 version="${file.jarVersion}"
 displayName="RPG Auth"
 description='''RPG account registration and authentication module.'''
+
+[[dependencies.rpgauth]]
+modId="forge"
+mandatory=true
+versionRange="[40.3.12,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.rpgauth]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.18.2,1.19)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.rpgauth]]
+modId="rpg_api"
+mandatory=true
+versionRange="[1.0.0,)"
+ordering="AFTER"
+side="BOTH"
