@@ -23,6 +23,11 @@ public final class AuthEvents {
         AUTHENTICATED.add(player.getUUID());
     }
 
+    /** Returns true only after this server session completed RPG authentication. */
+    public static boolean isAuthenticated(ServerPlayer player) {
+        return player != null && AUTHENTICATED.contains(player.getUUID());
+    }
+
     private static boolean blocked(Player player) {
         return player instanceof ServerPlayer serverPlayer
                 && !AUTHENTICATED.contains(serverPlayer.getUUID());
