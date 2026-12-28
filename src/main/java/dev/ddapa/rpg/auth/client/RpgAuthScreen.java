@@ -43,7 +43,7 @@ public final class RpgAuthScreen extends Screen {
         this.passwordField = new EditBox(this.font, fieldX, top + 91, fieldWidth, 18, new TextComponent("Пароль"));
         this.passwordField.setMaxLength(128);
         this.passwordField.setSuggestion("Введите пароль");
-        this.passwordField.setFormatter((index, value) ->
+        this.passwordField.setFormatter((value, index) ->
                 FormattedCharSequence.forward("*".repeat(value.length()), Style.EMPTY));
         this.addRenderableWidget(this.passwordField);
 
@@ -52,7 +52,7 @@ public final class RpgAuthScreen extends Screen {
                     new TextComponent("Повторите пароль"));
             this.confirmPasswordField.setMaxLength(128);
             this.confirmPasswordField.setSuggestion("Повторите пароль");
-            this.confirmPasswordField.setFormatter((index, value) ->
+            this.confirmPasswordField.setFormatter((value, index) ->
                     FormattedCharSequence.forward("*".repeat(value.length()), Style.EMPTY));
             this.addRenderableWidget(this.confirmPasswordField);
         }
