@@ -38,20 +38,20 @@ public final class RpgAuthScreen extends Screen {
         this.loginField = new EditBox(this.font, fieldX, top + 55, fieldWidth, 18,
                 Component.literal("Логин"));
         this.loginField.setMaxLength(24);
-        this.loginField.setHint(Component.literal("Введите логин"));
+        this.loginField.setSuggestion("Введите логин");
         this.addRenderableWidget(this.loginField);
 
         this.passwordField = new EditBox(this.font, fieldX, top + 91, fieldWidth, 18,
                 Component.literal("Пароль"));
         this.passwordField.setMaxLength(128);
-        this.passwordField.setHint(Component.literal("Введите пароль"));
+        this.passwordField.setSuggestion("Введите пароль");
         this.passwordField.setPassword('*');
         this.addRenderableWidget(this.passwordField);
 
         this.confirmPasswordField = new EditBox(this.font, fieldX, top + 127, fieldWidth, 18,
                 Component.literal("Повторите пароль"));
         this.confirmPasswordField.setMaxLength(128);
-        this.confirmPasswordField.setHint(Component.literal("Повторите пароль"));
+        this.confirmPasswordField.setSuggestion("Повторите пароль");
         this.confirmPasswordField.setPassword('*');
         this.addRenderableWidget(this.confirmPasswordField);
 
