@@ -1,8 +1,10 @@
 package dev.ddapa.rpg.auth.server;
 
+import dev.ddapa.rpg.api.event.PlayerAuthenticatedEvent;
 import dev.ddapa.rpg.auth.network.AuthNetwork;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.world.BlockEvent;
@@ -21,25 +23,16 @@ public final class AuthEvents {
 
     public static void authorize(ServerPlayer player) {
         AUTHENTICATED.add(player.getUUID());
-
-        // RPG Characters is optional at the Auth module level. If installed,
-        // begin character loading/creation after this session is authenticated.
-        if (net.minecraftforge.fml.ModList.get().isLoaded("rpg_characters")) {
-            try {
-                Class<?> handler = Class.forName(
-                        "dev.ddapa.rpg.characters.server.CharacterLoginHandler");
-                handler.getMethod("onAuthenticated", ServerPlayer.class).invoke(null, player);
-            } catch (ReflectiveOperationException ex) {
-                player.sendMessage(new net.minecraft.network.chat.TextComponent(
-                        "Не удалось запустить систему персонажей RPG. Подробности в консоли сервера."), player.getUUID());
-                ex.printStackTrace();
-            }
-        }
+        MinecraftForge.EVENT_BUS.post(new PlayerAuthenticatedEvent(player));
     }
 
     /** Returns true only after this server session completed RPG authentication. */
     public static boolean isAuthenticated(ServerPlayer player) {
-        return player != null && AUTHENTICATED.contains(player.getUUID());
+        return player != null && isAuthenticated(player.getUUID());
+    }
+
+    public static boolean isAuthenticated(UUID playerId) {
+        return playerId != null && AUTHENTICATED.contains(playerId);
     }
 
     private static boolean blocked(Player player) {
