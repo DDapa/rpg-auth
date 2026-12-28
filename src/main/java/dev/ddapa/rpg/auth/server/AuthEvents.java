@@ -21,6 +21,20 @@ public final class AuthEvents {
 
     public static void authorize(ServerPlayer player) {
         AUTHENTICATED.add(player.getUUID());
+
+        // RPG Characters is optional at the Auth module level. If installed,
+        // begin character loading/creation after this session is authenticated.
+        if (net.minecraftforge.fml.ModList.get().isLoaded("rpg_characters")) {
+            try {
+                Class<?> handler = Class.forName(
+                        "dev.ddapa.rpg.characters.server.CharacterLoginHandler");
+                handler.getMethod("onAuthenticated", ServerPlayer.class).invoke(null, player);
+            } catch (ReflectiveOperationException ex) {
+                player.sendSystemMessage(new net.minecraft.network.chat.TextComponent(
+                        "Не удалось запустить систему персонажей RPG. Подробности в консоли сервера."));
+                ex.printStackTrace();
+            }
+        }
     }
 
     /** Returns true only after this server session completed RPG authentication. */
