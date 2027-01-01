@@ -60,6 +60,27 @@ public final class AccountStore {
         return Result.ok("Вход выполнен. Добро пожаловать!");
     }
 
+    /** Changes the RPG password for an existing Minecraft account, whether online or offline. */
+    public static synchronized Result setPassword(String minecraftName, char[] password) {
+        load();
+        if (password.length < 8) return Result.fail("Пароль должен содержать минимум 8 символов.");
+        Account target = null;
+        for (Account account : ACCOUNTS.values()) {
+            if (account.minecraftName.equalsIgnoreCase(minecraftName)) {
+                target = account;
+                break;
+            }
+        }
+        if (target == null) return Result.fail("RPG-аккаунт игрока не найден.");
+        String previousHash = target.passwordHash;
+        target.passwordHash = PasswordHasher.hash(password);
+        if (!save()) {
+            target.passwordHash = previousHash;
+            return Result.fail("Не удалось сохранить пароль. Попробуйте позже.");
+        }
+        return Result.ok("Пароль RPG-аккаунта игрока " + target.minecraftName + " успешно изменён.");
+    }
+
     private static void load() {
         if (loaded) return;
         loaded = true;
