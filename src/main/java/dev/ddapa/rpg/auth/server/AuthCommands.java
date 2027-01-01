@@ -30,7 +30,7 @@ public final class AuthCommands {
                                         context.getSource().sendSuccess(new TextComponent(result.message), result.success);
                                         return result.success ? 1 : 0;
                                     } finally {
-                                        Arrays.fill(password, '\\0');
+                                        Arrays.fill(password, '\0');
                                     }
                                 }))))));
     }
